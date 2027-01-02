@@ -351,7 +351,13 @@ tr:hover td { background: #faf7f3; }
 .section-intro { font-size: 13px; color: var(--light-text); margin-bottom: 18px; line-height: 1.7; }
 .empty { text-align: center; padding: 60px 24px; color: var(--light-text); }
 .empty-icon { font-size: 40px; margin-bottom: 12px; }
-#season-banner { display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; background:var(--dark); color:#fff; padding:14px 18px; border-radius:12px; margin-bottom:20px; font-size:14px; }
+#season-banner { background:var(--dark); color:#fff; padding:24px; border-radius:16px; margin-bottom:24px; text-align:center; border:3px solid #e6b422; }
+.champion { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 28px; }
+.champion-cup { font-size:clamp(56px,12vw,88px); line-height:1; }
+.champion-title { font-size:18px; color:#e6b422; font-weight:600; }
+.champion-name { font-family:'Bebas Neue',sans-serif; font-size:clamp(72px,16vw,128px); line-height:1; letter-spacing:3px; }
+.champion-pts { font-size:14px; opacity:.75; }
+.archive-note { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 20px; margin-top:16px; font-size:13px; }
 #season-banner[hidden] { display:none; }
 #season-banner a { color:var(--clay-light); }
 .tab.current-season { color:var(--clay); font-weight:700; }
@@ -665,8 +671,16 @@ function renderApp(data) {
   const banner=$('season-banner');
   banner.hidden=!isArchive;
   if (isArchive) {
-    banner.innerHTML=`<div><b>Archiwum ${season}</b>${sessions.length?` · mistrz sezonu: <b>${ranked[0]}</b> (${totals[ranked[0]].pts} pkt)`:''}</div>
-      <a href="#" id="back-link">Wróć do sezonu ${CONFIG.current}</a>`;
+    banner.innerHTML=`
+      ${sessions.length?`<div class="champion">
+        <div class="champion-cup" aria-hidden="true">🏆🎾</div>
+        <div>
+          <div class="champion-title">Mistrz sezonu ${season}</div>
+          <div class="champion-name">${ranked[0]}</div>
+          <div class="champion-pts">${totals[ranked[0]].pts} punktów · ${totals[ranked[0]].mecze} wygranych meczów</div>
+        </div>
+      </div>`:''}
+      <div class="archive-note">Archiwum ${season} <a href="#" id="back-link">Wróć do sezonu ${CONFIG.current}</a></div>`;
     $('back-link').onclick=e=>{ e.preventDefault(); history.pushState(null,'',location.pathname+location.search); switchSeason(); };
   }
   document.querySelectorAll('.tab[data-season]').forEach(t=>t.classList.toggle('current-season',t.dataset.season===season));
